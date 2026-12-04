@@ -1,12 +1,18 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from .views import AlumnoViewSet, CursoViewSet
+from . import views
 
-# Creamos el enrutador y registramos nuestros ViewSets
 router = DefaultRouter()
-router.register(r"alumnos", AlumnoViewSet, basename="alumno")
-router.register(r"cursos", CursoViewSet, basename="curso")
+router.register(r"alumnos", views.AlumnoViewSet, basename="alumno")
+router.register(r"cursos", views.CursoViewSet, basename="curso")
 
 urlpatterns = [
-    path("", include(router.urls)),
+    # Endpoints de la API REST (pertenecen a las URLs de la app)
+    path("api/", include(router.urls)),
+    # Vistas HTML (pertenecen a las URLs de la app)
+    path("", views.vista_admin, name="vista_admin"),
+    path("alumnos/", views.lista_alumnos, name="lista_alumnos"),
+    path("alumnos/crear/", views.crear_alumno, name="crear_alumno"),
+    path("alumnos/<int:pk>/", views.detalle_alumno, name="detalle_alumno"),
+    path("cursos/", views.lista_cursos, name="lista_cursos"),
 ]
