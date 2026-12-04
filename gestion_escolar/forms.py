@@ -1,5 +1,7 @@
 from django import forms
+from django.forms import models
 from .models import Alumno, Curso, Profesor
+from django.db.models import Q
 
 
 class AlumnoForm(forms.ModelForm):
@@ -14,6 +16,15 @@ class AlumnoForm(forms.ModelForm):
 
   def __init__(self, *args, **kwargs):
     super().__init__(*args, **kwargs)
+
+    if "curso" in self.fields:
+      queryset_cursos = Curso.objects.filter(activo=True)
+      if self.instance and self.instance.pk and self.instance.curso_id:
+        queryset_cursos = Curso.objects.filter(
+            Q(activo=True) | Q(pk=self.instance.curso_id)
+        ).distinct()
+      self.fields["curso"].queryset = queryset_cursos
+
     for field in self.fields.values():
       if isinstance(field.widget, forms.CheckboxInput):
         field.widget.attrs.update({"class": "form-check-input"})
@@ -34,6 +45,17 @@ class CursoForm(forms.ModelForm):
 
   def __init__(self, *args, **kwargs):
     super().__init__(*args, **kwargs)
+
+    if "profesor_jefe" in self.fields:
+      queryset_activos = Profesor.objects.filter(activo=True)
+      # Si estamos editando un curso que ya tiene un profesor jefe asignado,
+      # lo incluimos para que no desaparezca si fue deshabilitado posteriormente.
+      if self.instance and self.instance.pk and self.instance.profesor_jefe_id:
+        queryset_activos = Profesor.objects.filter(
+            models.Q(activo=True) | models.Q(pk=self.instance.profesor_jefe_id)
+        ).distinct()
+      self.fields["profesor_jefe"].queryset = queryset_activos
+
     for field in self.fields.values():
       if isinstance(field.widget, forms.CheckboxInput):
         field.widget.attrs.update({"class": "form-check-input"})
