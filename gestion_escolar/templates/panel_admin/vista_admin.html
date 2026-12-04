@@ -15,7 +15,7 @@
 </div>
 
 <div class="row g-4">
-    <div class="col-md-6">
+    <div class="col-md-4">
         <div class="card shadow-sm h-100">
             <div class="card-body d-flex flex-column justify-content-between">
                 <div>
@@ -36,7 +36,7 @@
         </div>
     </div>
 
-    <div class="col-md-6">
+    <div class="col-md-4">
         <div class="card shadow-sm h-100">
             <div class="card-body d-flex flex-column justify-content-between">
                 <div>
@@ -56,11 +56,26 @@
             </div>
         </div>
     </div>
-</div>
-{% endblock %}
 
-{% block extra_js %}
-<script>
-    // Scripts adicionales exclusivos de la vista de administración
-</script>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                    <h5 class="card-title">Gestión de Profesores</h5>
+                    <p class="card-text text-muted">
+                        Administra los docentes, su asignatura asignada y su estado activo o deshabilitado.
+                    </p>
+                </div>
+                <div class="mt-3 d-flex flex-wrap gap-2">
+                    <a href="{% url 'lista_profesores' %}" class="btn btn-primary">
+                        Ver lista de profesores
+                    </a>
+                    <a href="{% url 'crear_profesor' %}" class="btn btn-success">
+                        + Crear profesor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

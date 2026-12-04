@@ -3,9 +3,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from rest_framework import viewsets
 
-from .forms import AlumnoForm, CursoForm
-from .models import Alumno, Curso
-from .serializers import AlumnoSerializer, CursoSerializer
+from .forms import AlumnoForm, CursoForm, ProfesorForm
+from .models import Alumno, Curso, Profesor
+from .serializers import AlumnoSerializer, CursoSerializer, ProfesorSerializer
 
 
 # --- API REST (Django REST Framework) ---
@@ -19,11 +19,17 @@ class AlumnoViewSet(viewsets.ModelViewSet):
   serializer_class = AlumnoSerializer
 
 
+class ProfesorViewSet(viewsets.ModelViewSet):
+  queryset = Profesor.objects.all()
+  serializer_class = ProfesorSerializer
+
+
 # --- Vistas HTML (Panel Admin) ---
 def vista_admin(request):
   context = {
       "total_alumnos": Alumno.objects.count(),
       "total_cursos": Curso.objects.count(),
+      "total_profesores": Profesor.objects.count(),
   }
   return render(request, "panel_admin/vista_admin.html", context)
 
@@ -86,7 +92,9 @@ def deshabilitar_alumno(request, pk):
   alumno = get_object_or_404(Alumno, pk=pk)
   alumno.activo = False
   alumno.save(update_fields=["activo", "ultima_actualizacion"])
-  messages.warning(request, f"Alumno {alumno.nombre} {alumno.apellido} deshabilitado.")
+  messages.warning(
+      request, f"Alumno {alumno.nombre} {alumno.apellido} deshabilitado."
+  )
   return redirect("lista_alumnos")
 
 
@@ -95,8 +103,15 @@ def activar_alumno(request, pk):
   alumno = get_object_or_404(Alumno, pk=pk)
   alumno.activo = True
   alumno.save(update_fields=["activo", "ultima_actualizacion"])
-  messages.success(request, f"Alumno {alumno.nombre} {alumno.apellido} habilitado.")
+  messages.success(
+      request, f"Alumno {alumno.nombre} {alumno.apellido} habilitado."
+  )
   return redirect("lista_alumnos")
+
+
+def detalle_alumno(request, pk):
+  alumno = get_object_or_404(Alumno.objects.select_related("curso"), pk=pk)
+  return render(request, "panel_admin/detalle_alumno.html", {"alumno": alumno})
 
 
 def crear_curso(request):
@@ -150,6 +165,70 @@ def activar_curso(request, pk):
   return redirect("lista_cursos")
 
 
-def detalle_alumno(request, pk):
-  alumno = get_object_or_404(Alumno.objects.select_related("curso"), pk=pk)
-  return render(request, "panel_admin/detalle_alumno.html", {"alumno": alumno})
+def lista_profesores(request):
+  profesores = Profesor.objects.all()
+  return render(
+      request, "panel_admin/lista_profesores.html", {"profesores": profesores}
+  )
+
+
+def crear_profesor(request):
+  if request.method == "POST":
+    form = ProfesorForm(request.POST)
+    if form.is_valid():
+      form.save()
+      messages.success(request, "Profesor registrado correctamente.")
+      return redirect("lista_profesores")
+    messages.error(request, "Revisa los campos del formulario.")
+  else:
+    form = ProfesorForm()
+
+  return render(request, "panel_admin/crear_profesor.html", {"form": form})
+
+
+def detalle_profesor(request, pk):
+  profesor = get_object_or_404(Profesor, pk=pk)
+  return render(
+      request, "panel_admin/detalle_profesor.html", {"profesor": profesor}
+  )
+
+
+def editar_profesor(request, pk):
+  profesor = get_object_or_404(Profesor, pk=pk)
+  if request.method == "POST":
+    form = ProfesorForm(request.POST, instance=profesor)
+    if form.is_valid():
+      form.save()
+      messages.success(request, "Profesor actualizado correctamente.")
+      return redirect("detalle_profesor", pk=profesor.pk)
+    messages.error(request, "Revisa los campos del formulario.")
+  else:
+    form = ProfesorForm(instance=profesor)
+
+  return render(
+      request,
+      "panel_admin/editar_profesor.html",
+      {"form": form, "profesor": profesor},
+  )
+
+
+@require_POST
+def deshabilitar_profesor(request, pk):
+  profesor = get_object_or_404(Profesor, pk=pk)
+  profesor.activo = False
+  profesor.save(update_fields=["activo", "ultima_actualizacion"])
+  messages.warning(
+      request, f"Profesor {profesor.nombre} {profesor.apellido} deshabilitado."
+  )
+  return redirect("lista_profesores")
+
+
+@require_POST
+def activar_profesor(request, pk):
+  profesor = get_object_or_404(Profesor, pk=pk)
+  profesor.activo = True
+  profesor.save(update_fields=["activo", "ultima_actualizacion"])
+  messages.success(
+      request, f"Profesor {profesor.nombre} {profesor.apellido} habilitado."
+  )
+  return redirect("lista_profesores")

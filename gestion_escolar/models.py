@@ -97,3 +97,56 @@ class Alumno(models.Model):
 
   def __str__(self):
     return f"{self.apellido}, {self.nombre} - {self.rut}"
+
+class Profesor(models.Model):
+  ASIGNATURAS = [
+      ("Lenguaje", "Lenguaje"),
+      ("Matematicas", "Matematicas"),
+      ("Historia", "Historia"),
+      ("Ciencias", "Ciencias"),
+      ("Ingles", "Ingles"),
+  ]
+
+  rut = models.CharField(
+      max_length=20,
+      verbose_name="RUT / Identificación",
+      help_text="Formato: 12.345.678-9",
+  )
+  nombre = models.CharField(max_length=30, verbose_name="Nombre(s)")
+  apellido = models.CharField(max_length=30, verbose_name="Apellido(s)")
+  email = models.EmailField(max_length=50, verbose_name="Correo Electrónico")
+  fecha_nacimiento = models.DateField(
+      verbose_name="Fecha de Nacimiento", null=True, blank=True
+  )
+  telefono = models.CharField(
+      max_length=15, blank=True, null=True, verbose_name="Teléfono de Contacto"
+  )
+  direccion = models.TextField(blank=True, null=True, verbose_name="Dirección")
+  asignatura = models.CharField(
+      max_length=30,
+      choices=ASIGNATURAS,
+      verbose_name="Asignatura",
+      help_text="Selecciona la asignatura que imparte.",
+  )
+  activo = models.BooleanField(
+      default=True,
+      verbose_name="Activo",
+      help_text="Indica si el profesor se encuentra activo actualmente.",
+  )
+  fecha_registro = models.DateTimeField(
+      auto_now_add=True, null=True, blank=True, verbose_name="Fecha de Registro"
+  )
+  ultima_actualizacion = models.DateTimeField(
+      auto_now=True,
+      null=True,
+      blank=True,
+      verbose_name="Última Actualización",
+  )
+
+  class Meta:
+    verbose_name = "Profesor"
+    verbose_name_plural = "Profesores"
+    ordering = ["apellido", "nombre"]
+
+  def __str__(self):
+    return f"{self.apellido}, {self.nombre} ({self.asignatura})"

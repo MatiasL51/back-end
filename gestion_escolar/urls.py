@@ -5,6 +5,7 @@ from . import views
 router = DefaultRouter()
 router.register(r"alumnos", views.AlumnoViewSet, basename="alumno")
 router.register(r"cursos", views.CursoViewSet, basename="curso")
+router.register(r"profesores", views.ProfesorViewSet, basename="profesor")
 
 urlpatterns = [
     # Endpoints de la API REST (URLs de la app)
@@ -23,4 +24,10 @@ urlpatterns = [
     path("cursos/<int:pk>/editar/", views.editar_curso, name="editar_curso"),
     path("cursos/<int:pk>/deshabilitar/", views.deshabilitar_curso, name="deshabilitar_curso"),
     path("cursos/<int:pk>/activar/", views.activar_curso, name="activar_curso"),
+    path("profesores/", views.lista_profesores, name="lista_profesores"),
+    path("profesores/crear/", views.crear_profesor, name="crear_profesor"),
+    path("profesores/<int:pk>/", views.detalle_profesor, name="detalle_profesor"),
+    path("profesores/<int:pk>/editar/", views.editar_profesor, name="editar_profesor"),
+    path("profesores/<int:pk>/deshabilitar/", views.deshabilitar_profesor, name="deshabilitar_profesor"),
+    path("profesores/<int:pk>/activar/", views.activar_profesor, name="activar_profesor"),
 ]

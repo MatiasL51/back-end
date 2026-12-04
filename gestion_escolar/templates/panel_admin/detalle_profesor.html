@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle del Profesor{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Información del Profesor</h4>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'editar_profesor' profesor.pk %}" class="btn btn-soft-warning btn-sm">Editar</a>
+                    <a href="{% url 'lista_profesores' %}" class="btn btn-secondary btn-sm">Volver a la lista</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">RUT / Identificación:</dt>
+                    <dd class="col-sm-8">{{ profesor.rut }}</dd>
+
+                    <dt class="col-sm-4">Nombre(s):</dt>
+                    <dd class="col-sm-8">{{ profesor.nombre }}</dd>
+
+                    <dt class="col-sm-4">Apellido(s):</dt>
+                    <dd class="col-sm-8">{{ profesor.apellido }}</dd>
+
+                    <dt class="col-sm-4">Asignatura:</dt>
+                    <dd class="col-sm-8">{{ profesor.asignatura }}</dd>
+
+                    <dt class="col-sm-4">Correo Electrónico:</dt>
+                    <dd class="col-sm-8">{{ profesor.email }}</dd>
+
+                    <dt class="col-sm-4">Fecha de Nacimiento:</dt>
+                    <dd class="col-sm-8">{{ profesor.fecha_nacimiento|date:"d/m/Y"|default:"No registrada" }}</dd>
+
+                    <dt class="col-sm-4">Teléfono de Contacto:</dt>
+                    <dd class="col-sm-8">{{ profesor.telefono|default:"No registrado" }}</dd>
+
+                    <dt class="col-sm-4">Dirección:</dt>
+                    <dd class="col-sm-8">{{ profesor.direccion|default:"No registrada" }}</dd>
+
+                    <dt class="col-sm-4">Estado:</dt>
+                    <dd class="col-sm-8">
+                        {% if profesor.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </dd>
+
+                    <dt class="col-sm-4">Fecha de Registro:</dt>
+                    <dd class="col-sm-8">{{ profesor.fecha_registro|date:"d/m/Y H:i"|default:"-" }}</dd>
+
+                    <dt class="col-sm-4">Última Actualización:</dt>
+                    <dd class="col-sm-8">{{ profesor.ultima_actualizacion|date:"d/m/Y H:i"|default:"-" }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
