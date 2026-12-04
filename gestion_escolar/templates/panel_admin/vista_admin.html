@@ -1,36 +1,95 @@
 {% extends "base.html" %}
 
-{% block title %}Panel de Administración - Gestión Escolar{% endblock %}
+{% block title %}Dashboard - Gestión Escolar{% endblock %}
 
 {% block content %}
+<!-- Encabezado del Dashboard -->
 <div class="row mb-4">
     <div class="col-12">
         <div class="card shadow-sm border-0">
-            <div class="card-body">
-                <h2 class="h4 mb-1">Panel de Administración</h2>
-                <p class="text-muted mb-0">Gestiona la información académica y accede rápidamente a los registros del sistema.</p>
+            <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h2 class="h4 mb-1">Dashboard de Administración</h2>
+                    <p class="text-muted mb-0">Resumen general del sistema escolar, estado de registros y accesos rápidos.</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'crear_alumno' %}" class="btn btn-success btn-sm">+ Nuevo Alumno</a>
+                    <a href="{% url 'crear_curso' %}" class="btn btn-success btn-sm">+ Nuevo Curso</a>
+                    <a href="{% url 'crear_profesor' %}" class="btn btn-success btn-sm">+ Nuevo Profesor</a>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-4">
+<!-- Tarjetas de Métricas (KPIs) -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 kpi-card-alumnos">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-semibold">Alumnos</span>
+                        <h3 class="mt-1 mb-1">{{ total_alumnos }}</h3>
+                        <p class="text-muted small mb-0">
+                            <span class="text-success fw-semibold">{{ alumnos_activos }}</span> activos en el sistema
+                        </p>
+                    </div>
+                    <a href="{% url 'lista_alumnos' %}" class="btn btn-soft-info btn-sm">Ver lista</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 kpi-card-cursos">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-semibold">Cursos (1° a 8° Básico)</span>
+                        <h3 class="mt-1 mb-1">{{ total_cursos }}</h3>
+                        <p class="text-muted small mb-0">
+                            <span class="text-success fw-semibold">{{ cursos_activos }}</span> activos actualmente
+                        </p>
+                    </div>
+                    <a href="{% url 'lista_cursos' %}" class="btn btn-soft-info btn-sm">Ver lista</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 kpi-card-profesores">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-semibold">Profesores</span>
+                        <h3 class="mt-1 mb-1">{{ total_profesores }}</h3>
+                        <p class="text-muted small mb-0">
+                            <span class="text-success fw-semibold">{{ profesores_activos }}</span> activos actualmente
+                        </p>
+                    </div>
+                    <a href="{% url 'lista_profesores' %}" class="btn btn-soft-info btn-sm">Ver lista</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Módulos de Gestión -->
+<div class="row g-4 mb-4">
     <div class="col-md-4">
         <div class="card shadow-sm h-100">
             <div class="card-body d-flex flex-column justify-content-between">
                 <div>
                     <h5 class="card-title">Gestión de Alumnos</h5>
-                    <p class="card-text text-muted">
-                        Consulta el listado completo de alumnos matriculados, registra nuevos estudiantes y revisa su información en la tabla interactiva.
+                    <p class="card-text text-muted small">
+                        Registra alumnos, asigna su curso, consulta su ficha detallada o deshabilita matrículas sin borrar el historial.
                     </p>
                 </div>
                 <div class="mt-3 d-flex flex-wrap gap-2">
-                    <a href="{% url 'lista_alumnos' %}" class="btn btn-primary">
-                        Ver lista de alumnos
-                    </a>
-                    <a href="{% url 'crear_alumno' %}" class="btn btn-success">
-                        + Crear alumno
-                    </a>
+                    <a href="{% url 'lista_alumnos' %}" class="btn btn-primary btn-sm">Administrar alumnos</a>
+                    <a href="{% url 'crear_alumno' %}" class="btn btn-success btn-sm">+ Crear</a>
                 </div>
             </div>
         </div>
@@ -41,17 +100,13 @@
             <div class="card-body d-flex flex-column justify-content-between">
                 <div>
                     <h5 class="card-title">Gestión de Cursos</h5>
-                    <p class="card-text text-muted">
-                        Accede al catálogo de cursos de 1° a 8° Básico, crea nuevos cursos o revisa su estado actual.
+                    <p class="card-text text-muted small">
+                        Revisa los cursos de 1° a 8° Básico, visualiza los alumnos inscritos en cada uno y controla su estado.
                     </p>
                 </div>
                 <div class="mt-3 d-flex flex-wrap gap-2">
-                    <a href="{% url 'lista_cursos' %}" class="btn btn-primary">
-                        Ver lista de cursos
-                    </a>
-                    <a href="{% url 'crear_curso' %}" class="btn btn-success">
-                        + Crear curso
-                    </a>
+                    <a href="{% url 'lista_cursos' %}" class="btn btn-primary btn-sm">Administrar cursos</a>
+                    <a href="{% url 'crear_curso' %}" class="btn btn-success btn-sm">+ Crear</a>
                 </div>
             </div>
         </div>
@@ -62,17 +117,106 @@
             <div class="card-body d-flex flex-column justify-content-between">
                 <div>
                     <h5 class="card-title">Gestión de Profesores</h5>
-                    <p class="card-text text-muted">
-                        Administra los docentes, su asignatura asignada y su estado activo o deshabilitado.
+                    <p class="card-text text-muted small">
+                        Administra el cuerpo docente, su asignatura asignada y su disponibilidad activa o deshabilitada.
                     </p>
                 </div>
                 <div class="mt-3 d-flex flex-wrap gap-2">
-                    <a href="{% url 'lista_profesores' %}" class="btn btn-primary">
-                        Ver lista de profesores
-                    </a>
-                    <a href="{% url 'crear_profesor' %}" class="btn btn-success">
-                        + Crear profesor
-                    </a>
+                    <a href="{% url 'lista_profesores' %}" class="btn btn-primary btn-sm">Administrar profesores</a>
+                    <a href="{% url 'crear_profesor' %}" class="btn btn-success btn-sm">+ Crear</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Últimos Registros -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">Últimos Alumnos Registrados</h6>
+                <a href="{% url 'lista_alumnos' %}" class="btn btn-secondary btn-sm">Ver todos</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Alumno</th>
+                                <th>Curso</th>
+                                <th>Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for alumno in ultimos_alumnos %}
+                            <tr>
+                                <td>{{ alumno.apellido }}, {{ alumno.nombre }}</td>
+                                <td>{{ alumno.curso|default:"Sin curso" }}</td>
+                                <td>
+                                    {% if alumno.activo %}
+                                        <span class="badge bg-success">Activo</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Inactivo</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <a href="{% url 'detalle_alumno' alumno.pk %}" class="btn btn-soft-info btn-sm">Detalle</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-3">No hay alumnos registrados aún.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">Últimos Profesores Registrados</h6>
+                <a href="{% url 'lista_profesores' %}" class="btn btn-secondary btn-sm">Ver todos</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Profesor</th>
+                                <th>Asignatura</th>
+                                <th>Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for profesor in ultimos_profesores %}
+                            <tr>
+                                <td>{{ profesor.apellido }}, {{ profesor.nombre }}</td>
+                                <td>{{ profesor.asignatura }}</td>
+                                <td>
+                                    {% if profesor.activo %}
+                                        <span class="badge bg-success">Activo</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Inactivo</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <a href="{% url 'detalle_profesor' profesor.pk %}" class="btn btn-soft-info btn-sm">Detalle</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-3">No hay profesores registrados aún.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

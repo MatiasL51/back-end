@@ -42,3 +42,16 @@
     border-color: #c95b63;
     color: #ffffff;
 }
+
+/* Borde superior sutil para tarjetas KPI del dashboard */
+.kpi-card-alumnos {
+    border-top: 4px solid #4a89a8;
+}
+
+.kpi-card-cursos {
+    border-top: 4px solid #e0a84b;
+}
+
+.kpi-card-profesores {
+    border-top: 4px solid #52a675;
+}

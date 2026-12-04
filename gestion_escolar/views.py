@@ -28,8 +28,17 @@ class ProfesorViewSet(viewsets.ModelViewSet):
 def vista_admin(request):
   context = {
       "total_alumnos": Alumno.objects.count(),
+      "alumnos_activos": Alumno.objects.filter(activo=True).count(),
       "total_cursos": Curso.objects.count(),
+      "cursos_activos": Curso.objects.filter(activo=True).count(),
       "total_profesores": Profesor.objects.count(),
+      "profesores_activos": Profesor.objects.filter(activo=True).count(),
+      "ultimos_alumnos": Alumno.objects.select_related("curso").order_by(
+          "-fecha_registro", "-id"
+      )[:5],
+      "ultimos_profesores": Profesor.objects.order_by(
+          "-fecha_registro", "-id"
+      )[:5],
   }
   return render(request, "panel_admin/vista_admin.html", context)
 
