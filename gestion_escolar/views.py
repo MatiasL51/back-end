@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from rest_framework import viewsets
 
-from .forms import AlumnoForm
+from .forms import AlumnoForm, CursoForm
 from .models import Alumno, Curso
 from .serializers import AlumnoSerializer, CursoSerializer
 
@@ -50,6 +50,19 @@ def crear_alumno(request):
 
   return render(request, "panel_admin/crear_alumno.html", {"form": form})
 
+
+def crear_curso(request):
+  if request.method == "POST":
+    form = CursoForm(request.POST)
+    if form.is_valid():
+      form.save()
+      messages.success(request, "Curso creado correctamente.")
+      return redirect("lista_cursos")
+    messages.error(request, "Revisa los campos del formulario.")
+  else:
+    form = CursoForm()
+
+  return render(request, "panel_admin/crear_curso.html", {"form": form})
 
 def detalle_alumno(request, pk):
   alumno = get_object_or_404(Alumno, pk=pk)
