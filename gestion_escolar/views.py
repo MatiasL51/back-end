@@ -28,13 +28,23 @@ def vista_admin(request):
 
 
 def lista_alumnos(request):
-  alumnos = Alumno.objects.all()
+  alumnos = Alumno.objects.select_related("curso").all()
   return render(request, "panel_admin/lista_alumnos.html", {"alumnos": alumnos})
 
 
 def lista_cursos(request):
-  cursos = Curso.objects.all()
+  cursos = Curso.objects.prefetch_related("alumnos").all()
   return render(request, "panel_admin/lista_cursos.html", {"cursos": cursos})
+
+
+def detalle_curso(request, pk):
+  curso = get_object_or_404(Curso.objects.prefetch_related("alumnos"), pk=pk)
+  alumnos = curso.alumnos.all()
+  return render(
+      request,
+      "panel_admin/detalle_curso.html",
+      {"curso": curso, "alumnos": alumnos},
+  )
 
 
 def crear_alumno(request):
@@ -64,6 +74,7 @@ def crear_curso(request):
 
   return render(request, "panel_admin/crear_curso.html", {"form": form})
 
+
 def detalle_alumno(request, pk):
-  alumno = get_object_or_404(Alumno, pk=pk)
+  alumno = get_object_or_404(Alumno.objects.select_related("curso"), pk=pk)
   return render(request, "panel_admin/detalle_alumno.html", {"alumno": alumno})

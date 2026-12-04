@@ -7,7 +7,7 @@
     <div class="card-header d-flex justify-content-between align-items-center">
         <h4 class="mb-0">Listado de Alumnos</h4>
         <div class="d-flex gap-2">
-            <a href="{% url 'vista_admin' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+            <a href="{% url 'vista_admin' %}" class="btn btn-secondary btn-sm">Volver</a>
             <a href="{% url 'crear_alumno' %}" class="btn btn-primary btn-sm">+ Nuevo Alumno</a>
         </div>
     </div>
@@ -19,7 +19,7 @@
                     <th>Apellido(s)</th>
                     <th>Nombre(s)</th>
                     <th>Correo</th>
-                    <th>Grado o Curso</th>
+                    <th>Curso</th>
                     <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
@@ -31,7 +31,7 @@
                     <td>{{ alumno.apellido }}</td>
                     <td>{{ alumno.nombre }}</td>
                     <td>{{ alumno.email }}</td>
-                    <td>{{ alumno.grado|default:"-" }}</td>
+                    <td>{{ alumno.curso|default:"-" }}</td>
                     <td>
                         {% if alumno.activo %}
                             <span class="badge bg-success">Activo</span>
