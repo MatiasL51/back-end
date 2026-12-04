@@ -55,3 +55,32 @@
 .kpi-card-profesores {
     border-top: 4px solid #52a675;
 }
+
+/* Desplazamiento del dashboard cuando la pestaña lateral está abierta */
+.dashboard-main-content {
+    transition: margin-left 0.25s ease;
+}
+
+@media (min-width: 768px) {
+    .dashboard-main-content.dashboard-shifted {
+        margin-left: 370px; /* Coincide con el ancho de .offcanvas-gestion */
+    }
+}
+
+/* Pestaña lateral izquierda */
+.offcanvas-gestion {
+    width: 370px;
+    max-width: 90vw;
+    background-color: #22262a;
+    color: #f1f3f5;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.offcanvas-gestion .offcanvas-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.offcanvas-gestion .card {
+    background-color: #2b3035;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
