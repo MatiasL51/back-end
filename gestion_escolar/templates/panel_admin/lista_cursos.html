@@ -16,6 +16,7 @@
             <thead>
                 <tr>
                     <th>Nombre del Curso</th>
+                    <th>Profesor Jefe</th>
                     <th>Descripción</th>
                     <th>Alumnos inscritos</th>
                     <th>Estado</th>
@@ -26,6 +27,15 @@
                 {% for curso in cursos %}
                 <tr>
                     <td>{{ curso.nombre }}</td>
+                    <td>
+                        {% if curso.profesor_jefe %}
+                            <a href="{% url 'detalle_profesor' curso.profesor_jefe.pk %}" class="text-decoration-none">
+                                {{ curso.profesor_jefe.apellido }}, {{ curso.profesor_jefe.nombre }}
+                            </a>
+                        {% else %}
+                            <span class="text-muted">Sin asignar</span>
+                        {% endif %}
+                    </td>
                     <td>{{ curso.descripcion|default:"-" }}</td>
                     <td>{{ curso.alumnos.count }}</td>
                     <td>
@@ -36,11 +46,11 @@
                         {% endif %}
                     </td>
                     <td class="text-nowrap">
-                        <a href="{% url 'detalle_curso' curso.pk %}" class="btn btn-soft-info btn-sm text-white">
-                          Ver alumnos
+                        <a href="{% url 'detalle_curso' curso.pk %}" class="btn btn-soft-info btn-sm">
+                            Ver alumnos
                         </a>
                         <a href="{% url 'editar_curso' curso.pk %}" class="btn btn-soft-warning btn-sm">
-                          Editar
+                            Editar
                         </a>
                         {% if curso.activo %}
                             <form method="post" action="{% url 'deshabilitar_curso' curso.pk %}" class="d-inline" onsubmit="return confirm('¿Deseas deshabilitar este curso?');">
@@ -50,7 +60,7 @@
                         {% else %}
                             <form method="post" action="{% url 'activar_curso' curso.pk %}" class="d-inline">
                                 {% csrf_token %}
-                                <button type="submit" class="btn btn-soft-success btn-sm">Habilitar</button>
+                                <button type="submit" class="btn btn-success btn-sm">Habilitar</button>
                             </form>
                         {% endif %}
                     </td>

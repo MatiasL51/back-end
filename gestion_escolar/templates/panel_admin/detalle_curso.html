@@ -12,7 +12,16 @@
         <dl class="row mb-0">
             <dt class="col-sm-3">Nombre:</dt>
             <dd class="col-sm-9">{{ curso.nombre }}</dd>
-
+            <dt class="col-sm-3">Profesor Jefe:</dt>
+            <dd class="col-sm-9">
+                {% if curso.profesor_jefe %}
+                    <a href="{% url 'detalle_profesor' curso.profesor_jefe.pk %}" class="text-decoration-none">
+                        {{ curso.profesor_jefe.apellido }}, {{ curso.profesor_jefe.nombre }}
+                    </a>
+                {% else %}
+                    <span class="text-muted">Sin asignar</span>
+                {% endif %}
+            </dd>
             <dt class="col-sm-3">Descripción:</dt>
             <dd class="col-sm-9">{{ curso.descripcion|default:"Sin descripción" }}</dd>
 

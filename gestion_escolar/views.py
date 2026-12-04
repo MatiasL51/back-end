@@ -49,12 +49,19 @@ def lista_alumnos(request):
 
 
 def lista_cursos(request):
-  cursos = Curso.objects.prefetch_related("alumnos").all()
+  cursos = (
+      Curso.objects.select_related("profesor_jefe")
+      .prefetch_related("alumnos")
+      .all()
+  )
   return render(request, "panel_admin/lista_cursos.html", {"cursos": cursos})
 
 
 def detalle_curso(request, pk):
-  curso = get_object_or_404(Curso.objects.prefetch_related("alumnos"), pk=pk)
+  curso = get_object_or_404(
+      Curso.objects.select_related("profesor_jefe").prefetch_related("alumnos"),
+      pk=pk,
+  )
   alumnos = curso.alumnos.all()
   return render(
       request,
