@@ -45,7 +45,7 @@ def vista_admin(request):
 
 def lista_alumnos(request):
   alumnos = Alumno.objects.select_related("curso").all()
-  return render(request, "panel_admin/lista_alumnos.html", {"alumnos": alumnos})
+  return render(request, "panel_admin/alumnos/lista_alumnos.html", {"alumnos": alumnos})
 
 
 def lista_cursos(request):
@@ -54,7 +54,7 @@ def lista_cursos(request):
       .prefetch_related("alumnos")
       .all()
   )
-  return render(request, "panel_admin/lista_cursos.html", {"cursos": cursos})
+  return render(request, "panel_admin/cursos/lista_cursos.html", {"cursos": cursos})
 
 
 def detalle_curso(request, pk):
@@ -65,7 +65,7 @@ def detalle_curso(request, pk):
   alumnos = curso.alumnos.all()
   return render(
       request,
-      "panel_admin/detalle_curso.html",
+      "panel_admin/cursos/detalle_curso.html",
       {"curso": curso, "alumnos": alumnos},
   )
 
@@ -81,7 +81,7 @@ def crear_alumno(request):
   else:
     form = AlumnoForm()
 
-  return render(request, "panel_admin/crear_alumno.html", {"form": form})
+  return render(request, "panel_admin/alumnos/crear_alumno.html", {"form": form})
 
 
 def editar_alumno(request, pk):
@@ -98,7 +98,7 @@ def editar_alumno(request, pk):
 
   return render(
       request,
-      "panel_admin/editar_alumno.html",
+      "panel_admin/alumnos/editar_alumno.html",
       {"form": form, "alumno": alumno},
   )
 
@@ -127,7 +127,7 @@ def activar_alumno(request, pk):
 
 def detalle_alumno(request, pk):
   alumno = get_object_or_404(Alumno.objects.select_related("curso"), pk=pk)
-  return render(request, "panel_admin/detalle_alumno.html", {"alumno": alumno})
+  return render(request, "panel_admin/alumnos/detalle_alumno.html", {"alumno": alumno})
 
 
 def crear_curso(request):
@@ -141,7 +141,7 @@ def crear_curso(request):
   else:
     form = CursoForm()
 
-  return render(request, "panel_admin/crear_curso.html", {"form": form})
+  return render(request, "panel_admin/cursos/crear_curso.html", {"form": form})
 
 
 def editar_curso(request, pk):
@@ -158,7 +158,7 @@ def editar_curso(request, pk):
 
   return render(
       request,
-      "panel_admin/editar_curso.html",
+      "panel_admin/cursos/editar_curso.html",
       {"form": form, "curso": curso},
   )
 
@@ -184,7 +184,7 @@ def activar_curso(request, pk):
 def lista_profesores(request):
   profesores = Profesor.objects.all()
   return render(
-      request, "panel_admin/lista_profesores.html", {"profesores": profesores}
+      request, "panel_admin/profesores/lista_profesores.html", {"profesores": profesores}
   )
 
 
@@ -199,13 +199,13 @@ def crear_profesor(request):
   else:
     form = ProfesorForm()
 
-  return render(request, "panel_admin/crear_profesor.html", {"form": form})
+  return render(request, "panel_admin/profesores/crear_profesor.html", {"form": form})
 
 
 def detalle_profesor(request, pk):
   profesor = get_object_or_404(Profesor, pk=pk)
   return render(
-      request, "panel_admin/detalle_profesor.html", {"profesor": profesor}
+      request, "panel_admin/profesores/detalle_profesor.html", {"profesor": profesor}
   )
 
 
@@ -223,7 +223,7 @@ def editar_profesor(request, pk):
 
   return render(
       request,
-      "panel_admin/editar_profesor.html",
+      "panel_admin/profesores/editar_profesor.html",
       {"form": form, "profesor": profesor},
   )
 
