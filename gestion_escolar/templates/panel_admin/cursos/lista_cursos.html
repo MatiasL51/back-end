@@ -7,8 +7,12 @@
     <div class="card-header d-flex justify-content-between align-items-center">
         <h4 class="mb-0">Listado de Cursos</h4>
         <div class="d-flex gap-2">
-            <a href="{% url 'vista_admin' %}" class="btn btn-secondary btn-sm">Volver</a>
-            <a href="{% url 'crear_curso' %}" class="btn btn-success btn-sm">+ Nuevo Curso</a>
+            <a href="{% url 'vista_admin' %}" class="btn btn-secondary btn-sm" title="Volver" aria-label="Volver">
+                <i class="bi bi-arrow-left me-1"></i>Volver
+            </a>
+            <a href="{% url 'crear_curso' %}" class="btn btn-success btn-sm" title="Nuevo Curso" aria-label="Nuevo Curso">
+                <i class="bi bi-plus-lg me-1"></i>Nuevo Curso
+            </a>
         </div>
     </div>
     <div class="card-body">
@@ -46,21 +50,25 @@
                         {% endif %}
                     </td>
                     <td class="text-nowrap">
-                        <a href="{% url 'detalle_curso' curso.pk %}" class="btn btn-soft-info btn-sm">
-                            Ver alumnos
+                        <a href="{% url 'detalle_curso' curso.pk %}" class="btn btn-soft-info btn-sm" title="Detalle y alumnos del curso" aria-label="Detalle y alumnos del curso">
+                            <i class="bi bi-eye"></i>
                         </a>
-                        <a href="{% url 'editar_curso' curso.pk %}" class="btn btn-soft-warning btn-sm">
-                            Editar
+                        <a href="{% url 'editar_curso' curso.pk %}" class="btn btn-soft-warning btn-sm" title="Editar curso" aria-label="Editar curso">
+                            <i class="bi bi-pencil-square"></i>
                         </a>
                         {% if curso.activo %}
                             <form method="post" action="{% url 'deshabilitar_curso' curso.pk %}" class="d-inline" onsubmit="return confirm('¿Deseas deshabilitar este curso?');">
                                 {% csrf_token %}
-                                <button type="submit" class="btn btn-soft-danger btn-sm">Deshabilitar</button>
+                                <button type="submit" class="btn btn-soft-danger btn-sm" title="Deshabilitar curso" aria-label="Deshabilitar curso">
+                                    <i class="bi bi-slash-circle"></i>
+                                </button>
                             </form>
                         {% else %}
                             <form method="post" action="{% url 'activar_curso' curso.pk %}" class="d-inline">
                                 {% csrf_token %}
-                                <button type="submit" class="btn btn-success btn-sm">Habilitar</button>
+                                <button type="submit" class="btn btn-success btn-sm" title="Habilitar curso" aria-label="Habilitar curso">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </button>
                             </form>
                         {% endif %}
                     </td>

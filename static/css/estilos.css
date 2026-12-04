@@ -1,3 +1,18 @@
+/* Botón suave para Habilitar / Activar (verde suave y legible) */
+.btn-soft-success {
+    background-color: #2f7a52;
+    border-color: #276846;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.btn-soft-success:hover,
+.btn-soft-success:focus {
+    background-color: #398e61;
+    border-color: #2f7a52;
+    color: #ffffff;
+}
+
 /* Botón suave para Detalle / Ver alumnos (azul petróleo suave y legible) */
 .btn-soft-info {
     background-color: #4a89a8;
