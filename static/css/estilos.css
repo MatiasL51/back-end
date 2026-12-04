@@ -1,0 +1,44 @@
+/* Botón suave para Detalle / Ver alumnos (azul petróleo suave y legible) */
+.btn-soft-info {
+    background-color: #4a89a8;
+    border-color: #3f7a97;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.btn-soft-info:hover,
+.btn-soft-info:focus {
+    background-color: #5798b8;
+    border-color: #4a89a8;
+    color: #ffffff;
+}
+
+/* Botón suave para Modificar / Editar (ámbar cálido, legible y sin encandilar) */
+.btn-soft-warning {
+    background-color: #e0a84b;
+    border-color: #d39b3d;
+    color: #16181b;
+    font-weight: 500;
+}
+
+.btn-soft-warning:hover,
+.btn-soft-warning:focus {
+    background-color: #ebb65e;
+    border-color: #e0a84b;
+    color: #111315;
+}
+
+/* Botón suave para Deshabilitar / Eliminar (coral/rojo apagado, visible y cómodo a la vista) */
+.btn-soft-danger {
+    background-color: #c95b63;
+    border-color: #ba4f57;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.btn-soft-danger:hover,
+.btn-soft-danger:focus {
+    background-color: #d66b73;
+    border-color: #c95b63;
+    color: #ffffff;
+}

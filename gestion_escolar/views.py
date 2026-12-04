@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 from rest_framework import viewsets
 
 from .forms import AlumnoForm, CursoForm
@@ -61,6 +62,43 @@ def crear_alumno(request):
   return render(request, "panel_admin/crear_alumno.html", {"form": form})
 
 
+def editar_alumno(request, pk):
+  alumno = get_object_or_404(Alumno, pk=pk)
+  if request.method == "POST":
+    form = AlumnoForm(request.POST, instance=alumno)
+    if form.is_valid():
+      form.save()
+      messages.success(request, "Alumno actualizado correctamente.")
+      return redirect("detalle_alumno", pk=alumno.pk)
+    messages.error(request, "Revisa los campos del formulario.")
+  else:
+    form = AlumnoForm(instance=alumno)
+
+  return render(
+      request,
+      "panel_admin/editar_alumno.html",
+      {"form": form, "alumno": alumno},
+  )
+
+
+@require_POST
+def deshabilitar_alumno(request, pk):
+  alumno = get_object_or_404(Alumno, pk=pk)
+  alumno.activo = False
+  alumno.save(update_fields=["activo", "ultima_actualizacion"])
+  messages.warning(request, f"Alumno {alumno.nombre} {alumno.apellido} deshabilitado.")
+  return redirect("lista_alumnos")
+
+
+@require_POST
+def activar_alumno(request, pk):
+  alumno = get_object_or_404(Alumno, pk=pk)
+  alumno.activo = True
+  alumno.save(update_fields=["activo", "ultima_actualizacion"])
+  messages.success(request, f"Alumno {alumno.nombre} {alumno.apellido} habilitado.")
+  return redirect("lista_alumnos")
+
+
 def crear_curso(request):
   if request.method == "POST":
     form = CursoForm(request.POST)
@@ -73,6 +111,43 @@ def crear_curso(request):
     form = CursoForm()
 
   return render(request, "panel_admin/crear_curso.html", {"form": form})
+
+
+def editar_curso(request, pk):
+  curso = get_object_or_404(Curso, pk=pk)
+  if request.method == "POST":
+    form = CursoForm(request.POST, instance=curso)
+    if form.is_valid():
+      form.save()
+      messages.success(request, "Curso actualizado correctamente.")
+      return redirect("lista_cursos")
+    messages.error(request, "Revisa los campos del formulario.")
+  else:
+    form = CursoForm(instance=curso)
+
+  return render(
+      request,
+      "panel_admin/editar_curso.html",
+      {"form": form, "curso": curso},
+  )
+
+
+@require_POST
+def deshabilitar_curso(request, pk):
+  curso = get_object_or_404(Curso, pk=pk)
+  curso.activo = False
+  curso.save(update_fields=["activo", "ultima_actualizacion"])
+  messages.warning(request, f"Curso {curso.nombre} deshabilitado.")
+  return redirect("lista_cursos")
+
+
+@require_POST
+def activar_curso(request, pk):
+  curso = get_object_or_404(Curso, pk=pk)
+  curso.activo = True
+  curso.save(update_fields=["activo", "ultima_actualizacion"])
+  messages.success(request, f"Curso {curso.nombre} habilitado.")
+  return redirect("lista_cursos")
 
 
 def detalle_alumno(request, pk):
