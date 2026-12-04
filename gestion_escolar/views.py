@@ -1,21 +1,56 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
 from rest_framework import viewsets
+
+from .forms import AlumnoForm
 from .models import Alumno, Curso
 from .serializers import AlumnoSerializer, CursoSerializer
 
-# Create your views here.
-def home(request):
-    return render(request, "home.html")
 
+# --- API REST (Django REST Framework) ---
 class CursoViewSet(viewsets.ModelViewSet):
-  """ViewSet para listar, crear, actualizar y eliminar Cursos."""
-
   queryset = Curso.objects.all()
   serializer_class = CursoSerializer
 
 
 class AlumnoViewSet(viewsets.ModelViewSet):
-  """ViewSet para listar, crear, actualizar y eliminar Alumnos."""
-
   queryset = Alumno.objects.all()
   serializer_class = AlumnoSerializer
+
+
+# --- Vistas HTML (Panel Admin) ---
+def vista_admin(request):
+  context = {
+      "total_alumnos": Alumno.objects.count(),
+      "total_cursos": Curso.objects.count(),
+  }
+  return render(request, "panel_admin/vista_admin.html", context)
+
+
+def lista_alumnos(request):
+  alumnos = Alumno.objects.all()
+  return render(request, "panel_admin/lista_alumnos.html", {"alumnos": alumnos})
+
+
+def lista_cursos(request):
+  cursos = Curso.objects.all()
+  return render(request, "panel_admin/lista_cursos.html", {"cursos": cursos})
+
+
+def crear_alumno(request):
+  if request.method == "POST":
+    form = AlumnoForm(request.POST)
+    if form.is_valid():
+      form.save()
+      messages.success(request, "Alumno creado correctamente.")
+      return redirect("lista_alumnos")
+    messages.error(request, "Revisa los campos del formulario.")
+  else:
+    form = AlumnoForm()
+
+  return render(request, "panel_admin/crear_alumno.html", {"form": form})
+
+
+def detalle_alumno(request, pk):
+  alumno = get_object_or_404(Alumno, pk=pk)
+  return render(request, "panel_admin/detalle_alumno.html", {"alumno": alumno})

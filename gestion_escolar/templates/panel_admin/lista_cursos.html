@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Cursos{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Listado de Cursos</h4>
+        <a href="{% url 'vista_admin' %}" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped table-hover datatable w-100">
+            <thead>
+                <tr>
+                    <th>Nombre del Curso</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for curso in cursos %}
+                <tr>
+                    <td>{{ curso.nombre }}</td>
+                    <td>{{ curso.descripcion|default:"-" }}</td>
+                    <td>
+                        {% if curso.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

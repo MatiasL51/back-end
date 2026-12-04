@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle del Alumno{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Información del Alumno</h4>
+                <a href="{% url 'lista_alumnos' %}" class="btn btn-outline-secondary btn-sm">Volver a la lista</a>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">RUT / Identificación:</dt>
+                    <dd class="col-sm-8">{{ alumno.rut }}</dd>
+
+                    <dt class="col-sm-4">Nombre(s):</dt>
+                    <dd class="col-sm-8">{{ alumno.nombre }}</dd>
+
+                    <dt class="col-sm-4">Apellido(s):</dt>
+                    <dd class="col-sm-8">{{ alumno.apellido }}</dd>
+
+                    <dt class="col-sm-4">Correo Electrónico:</dt>
+                    <dd class="col-sm-8">{{ alumno.email }}</dd>
+
+                    <dt class="col-sm-4">Fecha de Nacimiento:</dt>
+                    <dd class="col-sm-8">{{ alumno.fecha_nacimiento|date:"d/m/Y"|default:"No registrada" }}</dd>
+
+                    <dt class="col-sm-4">Teléfono de Contacto:</dt>
+                    <dd class="col-sm-8">{{ alumno.telefono|default:"No registrado" }}</dd>
+
+                    <dt class="col-sm-4">Dirección:</dt>
+                    <dd class="col-sm-8">{{ alumno.direccion|default:"No registrada" }}</dd>
+
+                    <dt class="col-sm-4">Grado o Curso:</dt>
+                    <dd class="col-sm-8">{{ alumno.grado|default:"No asignado" }}</dd>
+
+                    <dt class="col-sm-4">Estado:</dt>
+                    <dd class="col-sm-8">
+                        {% if alumno.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </dd>
+
+                    <dt class="col-sm-4">Fecha de Registro:</dt>
+                    <dd class="col-sm-8">{{ alumno.fecha_registro|date:"d/m/Y H:i"|default:"-" }}</dd>
+
+                    <dt class="col-sm-4">Última Actualización:</dt>
+                    <dd class="col-sm-8">{{ alumno.ultima_actualizacion|date:"d/m/Y H:i"|default:"-" }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

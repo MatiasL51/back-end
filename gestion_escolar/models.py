@@ -12,10 +12,8 @@ class Alumno(models.Model):
   nombre = models.CharField(max_length=30, verbose_name="Nombre(s)")
   apellido = models.CharField(max_length=30, verbose_name="Apellido(s)")
 
-  # Reducimos el max_length a 191 para evitar problemas con el límite de índices en MySQL
-  email = models.EmailField(
-      max_length=50, verbose_name="Correo Electrónico"
-  )
+  # Reducimos el max_length para evitar problemas con el límite de índices en MySQL
+  email = models.EmailField(max_length=50, verbose_name="Correo Electrónico")
 
   fecha_nacimiento = models.DateField(
       verbose_name="Fecha de Nacimiento", null=True, blank=True
@@ -36,7 +34,10 @@ class Alumno(models.Model):
       auto_now_add=True, null=True, blank=True, verbose_name="Fecha de Registro"
   )
   ultima_actualizacion = models.DateTimeField(
-      auto_now=True, null=True, blank=True ,verbose_name="Última Actualización"
+      auto_now=True,
+      null=True,
+      blank=True,
+      verbose_name="Última Actualización",
   )
 
   class Meta:
@@ -47,22 +48,24 @@ class Alumno(models.Model):
   def __str__(self):
     return f"{self.apellido}, {self.nombre} - {self.rut}"
 
+
 class Curso(models.Model):
-  # Información básica del curso
+  CURSOS_BASICOS = [
+      ("1° Básico", "1° Básico"),
+      ("2° Básico", "2° Básico"),
+      ("3° Básico", "3° Básico"),
+      ("4° Básico", "4° Básico"),
+      ("5° Básico", "5° Básico"),
+      ("6° Básico", "6° Básico"),
+      ("7° Básico", "7° Básico"),
+      ("8° Básico", "8° Básico"),
+  ]
+
   nombre = models.CharField(
-      max_length=100,
-      verbose_name="Nombre del Curso",
-      help_text="Ej: Primero Medio A, Matemáticas Avanzadas",
-  )
-  codigo = models.CharField(
       max_length=50,
-      blank=True,
-      null=True,
-      verbose_name="Código de Curso",
-      help_text="Ej: MAT-101 (Sin restricción de unicidad)",
-  )
-  nivel = models.CharField(
-      max_length=50, blank=True, null=True, verbose_name="Nivel o Grado"
+      choices=CURSOS_BASICOS,
+      verbose_name="Nombre del Curso",
+      help_text="Selecciona un curso de 1° a 8° Básico.",
   )
   descripcion = models.TextField(
       blank=True, null=True, verbose_name="Descripción del Curso"
@@ -78,8 +81,11 @@ class Curso(models.Model):
       auto_now_add=True, null=True, blank=True, verbose_name="Fecha de Creación"
   )
   ultima_actualizacion = models.DateTimeField(
-        auto_now=True, null=True, blank=True, verbose_name="Última Actualización"
-    )
+      auto_now=True,
+      null=True,
+      blank=True,
+      verbose_name="Última Actualización",
+  )
 
   class Meta:
     verbose_name = "Curso"
